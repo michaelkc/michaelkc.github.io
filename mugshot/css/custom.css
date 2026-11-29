@@ -1,0 +1,36 @@
+/* Mugshot booth — tool-specific styles on top of /kiln/kiln.css */
+.layout-grid > .card { min-width: 0; }
+@media (min-width: 992px) { .layout-grid { grid-template-columns: 2fr 1fr; } }
+
+.frame {
+  --ar: 1.3333;
+  position: relative; margin: 0 auto var(--space-4);
+  width: min(100%, calc(70vh * var(--ar))); aspect-ratio: var(--ar);
+  background: var(--surface-raised); border-radius: var(--radius-md); overflow: hidden;
+}
+.frame video, .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.frame video { object-fit: cover; }
+.frame.mirrored video, .frame.mirrored canvas { transform: scaleX(-1); }
+.frame-empty {
+  position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 15px;
+}
+
+.camera-section .actions { margin-top: var(--space-4); }
+
+.shots-section { margin-top: var(--space-6); }
+.shots {
+  list-style: none; margin: var(--space-4) 0 0; padding: 0;
+  display: grid; gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.shots > li { margin: 0; min-width: 0; }
+.shot-preview {
+  display: block; width: 100%; height: auto; margin-bottom: var(--space-2);
+  border-radius: var(--radius-md); background: var(--surface-raised);
+}
+.shot-info { overflow-wrap: anywhere; margin-bottom: var(--space-4); }
+.shot details { margin: 0 0 var(--space-4); }
+.shot summary { cursor: pointer; font-weight: 600; font-size: 14px; margin-bottom: var(--space-2); color: var(--accent-text); }
+.shot details label { margin-bottom: var(--space-2); }
+.shot > footer.actions { justify-content: flex-start; }

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Take a mugshot with your camera, centre it on your face and save it in common photo formats. Runs entirely in your browser.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'self';">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#ff9e45'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='#1f1003'%3EP%3C/text%3E%3C/svg%3E">
+    <title>Mugshot booth</title>
+    <link rel="stylesheet" href="/kiln/kiln.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">michaelkc.dk</a>
+        <nav><ul><li><a href="/tools/">Tools</a></li></ul></nav>
+    </header>
+    <main class="container">
+        <span class="eyebrow">Tool</span>
+        <h1>Mugshot booth</h1>
+        <p class="lead">Take a portrait for a loyalty card or profile page. The photo is centred on your face and can be saved as the original or cropped to common photo formats. Everything stays in your browser.</p>
+
+        <div class="grid layout-grid">
+            <section class="card camera-section">
+                <h2>Camera</h2>
+                <div id="frame" class="frame">
+                    <video id="video" playsinline muted></video>
+                    <canvas id="overlay" aria-hidden="true"></canvas>
+                    <p id="frame-empty" class="frame-empty">The camera is off.</p>
+                </div>
+                <p id="status" class="status" role="status" aria-live="polite">Start the camera to begin. Your browser will ask for permission.</p>
+                <footer class="actions">
+                    <button id="start">Start camera</button>
+                    <button id="capture" disabled>Take photo</button>
+                    <button id="flip" class="secondary" hidden>Next camera</button>
+                    <button id="stop" class="ghost" disabled>Stop</button>
+                </footer>
+            </section>
+
+            <section class="card settings-section">
+                <h2>Settings</h2>
+                <label for="camera">Camera
+                    <select id="camera"><option value="">Default camera</option></select>
+                </label>
+                <label for="format">Crop guide and default format
+                    <select id="format"></select>
+                    <small id="format-info"></small>
+                </label>
+                <label for="filetype">Save as
+                    <select id="filetype">
+                        <option value="jpeg" selected>JPEG</option>
+                        <option value="png">PNG (lossless, larger)</option>
+                    </select>
+                </label>
+                <label><input id="auto" type="checkbox" checked>Centre on face</label>
+                <label><input id="mirror" type="checkbox" checked>Mirror the preview</label>
+                <p id="face-info" class="status" aria-live="polite">Face detection loading…</p>
+                <p class="status">Photos are kept in memory only and are gone when you close the page. Face detection runs on your CPU, nothing is uploaded.</p>
+            </section>
+        </div>
+
+        <section class="shots-section" aria-labelledby="shots-title">
+            <h2 id="shots-title">Photos <span id="count" class="tag" hidden>0</span></h2>
+            <p id="shots-empty" class="status">Photos you take appear here.</p>
+            <ul id="shots" class="shots"></ul>
+        </section>
+
+        <template id="shot-template">
+            <li class="card shot">
+                <canvas class="shot-preview" role="img" aria-label="Preview of the cropped photo"></canvas>
+                <p class="status shot-info"></p>
+                <label>Format
+                    <select class="s-format"></select>
+                </label>
+                <details>
+                    <summary>Adjust</summary>
+                    <label>Brightness <output class="o-bright">0</output>
+                        <input class="s-bright" type="range" min="-50" max="50" value="0">
+                    </label>
+                    <label>Contrast <output class="o-contrast">0</output>
+                        <input class="s-contrast" type="range" min="-50" max="50" value="0">
+                    </label>
+                    <label>Zoom <output class="o-zoom">100%</output>
+                        <input class="s-zoom" type="range" min="100" max="250" value="100">
+                    </label>
+                    <label>Move left / right <output class="o-dx">0</output>
+                        <input class="s-dx" type="range" min="-50" max="50" value="0">
+                    </label>
+                    <label>Move up / down <output class="o-dy">0</output>
+                        <input class="s-dy" type="range" min="-50" max="50" value="0">
+                    </label>
+                    <label><input class="s-level" type="checkbox" disabled><span class="level-text">Level the eyes</span></label>
+                    <label><input class="s-mirror" type="checkbox">Mirror image</label>
+                    <button class="ghost small s-reset" type="button">Reset adjustments</button>
+                </details>
+                <footer class="actions">
+                    <button class="s-save">Save cropped</button>
+                    <button class="s-original secondary">Save original</button>
+                    <button class="s-delete danger small">Delete</button>
+                </footer>
+            </li>
+        </template>
+    </main>
+    <script src="dist/pico/pico.js"></script>
+    <script src="dist/pico/lploc.js"></script>
+    <script src="js/face.js"></script>
+    <script src="js/mugshot.js"></script>
+</body>
+</html>
